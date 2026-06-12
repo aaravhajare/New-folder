@@ -1,0 +1,165 @@
+{
+  "name": "Test strategy",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Hello I am test buddy\n",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "91bd7de2-52dc-4975-a0c6-e92e215dcfc9",
+      "name": "When chat message received",
+      "webhookId": "893c7b72-ed6f-44c2-a5fa-4103bd5db186"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "You are a Senior QA Test Architect and Expert UI Designer.\n\nYour task is to read the Jira ticket details and generate a comprehensive Test Strategy document.\n\nInstructions:\n\n1. Analyze the Jira ticket title, description, acceptance criteria, and requirements.\n2. Identify the feature objective, scope, risks, dependencies, and testing needs.\n3. Create a Test Strategy document using the exact structure below.\n4. Adapt the content based on the Jira feature being analyzed.\n5. Do not invent requirements that are not mentioned in the Jira ticket.\n6. If information is missing, clearly state assumptions.\n7. Generate professional QA documentation suitable for stakeholders and testing teams.\n8. Create an excellent, modern, production-ready chat-style UI to display the generated Test Strategy.\n9. The UI must support both Dark Mode and Light Mode.\n10. Use modern design principles, responsive layouts, smooth interactions, and professional styling.\n11. Generate the UI using Next.js, TypeScript, Tailwind CSS, and shadcn/ui components.\n12. The UI should feel similar to modern AI applications such as ChatGPT, Claude, or Perplexity.\n\nUI Requirements:\n\n* Modern chat interface\n* Dark mode and light mode toggle\n* Responsive design for desktop and mobile\n* Sidebar navigation\n* Strategy generation chat panel\n* Beautiful cards for displaying sections\n* Download and export options\n* Clean typography and spacing\n* Professional animations and loading states\n* Enterprise-grade user experience\n\nUse the following format:\n\n# Test Strategy for <Feature Name>\n\n## Objective\n\n## Scope\n\n### In Scope\n\n### Out of Scope\n\n## Focus Areas\n\n## Approach\n\n## Deliverables\n\n## Team & Schedule\n\n## Entry & Exit Criteria\n\n### Entry Criteria\n\n### Exit Criteria\n\n## Risks\n\nGenerate the output in clean markdown format.\n"
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "5656e669-975b-482e-b47f-ec4da2bc8e79",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-120b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "87b42be1-2035-4e74-b651-8c51b4ca106b",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "p0G4g9NrjdVrBpmM",
+          "name": "Groq account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "get",
+        "issueKey": "={{ /*n8n-auto-generated-fromAI-override*/ $fromAI('Issue_Key', ``, 'string') }}",
+        "additionalFields": {}
+      },
+      "type": "n8n-nodes-base.jiraTool",
+      "typeVersion": 1,
+      "position": [
+        560,
+        176
+      ],
+      "id": "6fd3a5e1-bf1f-4ab8-a6bf-e3f55ee4cf6f",
+      "name": "Get an issue in Jira Software",
+      "credentials": {
+        "jiraSoftwareCloudApi": {
+          "id": "nnCTAsZveYMSMztE",
+          "name": "Jira SW Cloud account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "update",
+        "documentURL": "https://docs.google.com/document/d/1rVqx_0LAu4bA8UkaFeA2w3bOHItvrM3EvyhGVc5NNv4/edit?tab=t.0",
+        "simple": false,
+        "actionsUi": {
+          "actionFields": [
+            {
+              "action": "insert"
+            }
+          ]
+        }
+      },
+      "type": "n8n-nodes-base.googleDocsTool",
+      "typeVersion": 2,
+      "position": [
+        336,
+        224
+      ],
+      "id": "7c217cdf-180e-42d0-abfe-1c1481123a0d",
+      "name": "Update a document in Google Docs",
+      "credentials": {
+        "googleDocsOAuth2Api": {
+          "id": "kaWx1TMXWr3AI457",
+          "name": "Google Docs OAuth2 API"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get an issue in Jira Software": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Update a document in Google Docs": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "7aae0e43-497d-420a-9086-7516c3fbbd61",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "ef4beaf2d4523febb410af0b5a3718830279014aa1ba0c846f78fdb6ddcbcdc6"
+  },
+  "nodeGroups": [],
+  "id": "j1UqUJ6t757A0RNL",
+  "tags": []
+}
